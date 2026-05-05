@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Ox Cafe & Bakery — West Bottoms, Kansas City</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F0E3;
+    --cream-dark: #EDE3D0;
+    --parchment: #D9C9A8;
+    --brown: #5C3D1E;
+    --brown-light: #7A5230;
+    --brown-dark: #3A2410;
+    --brass: #B5893A;
+    --brass-light: #CFA455;
+    --charcoal: #2A2420;
+    --text: #3D2B1A;
+    --text-light: #7A6248;
+    --white: #FDFAF4;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Grain texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 56px;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(247, 240, 227, 0.97);
+    padding: 16px 56px;
+    border-bottom: 1px solid rgba(181,137,58,0.2);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 30px rgba(58,36,16,0.06);
+  }
+  .nav-logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+  }
+  .nav-logo-main {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--brown-dark);
+    text-transform: uppercase;
+  }
+  .nav-logo-sub {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    color: var(--brass);
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-top: 2px;
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: var(--text-light);
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--brown); }
+  .btn-nav {
+    background: var(--brown) !important;
+    color: var(--cream) !important;
+    padding: 10px 24px;
+    font-size: 0.65rem !important;
+    letter-spacing: 0.2em !important;
+    transition: background 0.2s !important;
+  }
+  .btn-nav:hover { background: var(--brown-dark) !important; }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    height: 100vh;
+    min-height: 700px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+  }
+  .hero-left {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 0 80px 56px;
+    background: var(--cream);
+    z-index: 2;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    right: -1px;
+    top: 0; bottom: 0;
+    width: 2px;
+    background: var(--brass);
+    opacity: 0.3;
+  }
+  .hero-bg-text {
+    position: absolute;
+    top: 50%;
+    left: -20px;
+    transform: translateY(-50%);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(8rem, 16vw, 14rem);
+    font-weight: 300;
+    color: rgba(181,137,58,0.06);
+    pointer-events: none;
+    user-select: none;
+    white-space: nowrap;
+    letter-spacing: -0.02em;
+  }
+  .hero-content { position: relative; z-index: 2; animation: fadeUp 1s ease both; }
+  .hero-since {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+  }
+  .hero-since-line { width: 28px; height: 1px; background: var(--brass); }
+  .hero-since-text {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    font-weight: 300;
+    color: var(--brown-dark);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    margin-bottom: 6px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--brass);
+  }
+  .hero-subtitle {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 36px;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--brown);
+    color: var(--cream);
+    padding: 14px 34px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.25s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--brown-dark); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid var(--parchment);
+    color: var(--brown);
+    padding: 14px 34px;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--brown); transform: translateY(-2px); }
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: sepia(15%) brightness(0.92) contrast(1.05);
+    transform: scale(1.02);
+    transition: transform 8s ease;
+  }
+  .hero-right:hover img { transform: scale(1.06); }
+  .hero-right-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to right, rgba(247,240,227,0.15) 0%, transparent 30%);
+  }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    color: var(--cream);
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.7;
+    animation: bounceDown 2.5s infinite;
+    z-index: 3;
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 36px;
+    background: var(--cream);
+    opacity: 0.5;
+  }
+
+  /* ── HERITAGE STRIP ── */
+  #heritage {
+    background: var(--brown-dark);
+    padding: 24px 56px;
+  }
+  .heritage-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+  .heritage-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--parchment);
+    font-size: 0.65rem;
+    font-weight: 400;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .heritage-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--brass); }
+
+  /* ── STORY ── */
+  #story {
+    padding: 120px 56px;
+    background: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .story-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 90px;
+    align-items: center;
+  }
+  .story-left {}
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .eyebrow-line { width: 28px; height: 1px; background: var(--brass); }
+  .eyebrow-text {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 400;
+    color: var(--brown-dark);
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin-bottom: 24px;
+  }
+  .section-title em { font-style: italic; color: var(--brass); }
+  .story-text {
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    font-weight: 300;
+    margin-bottom: 20px;
+  }
+  .story-quote {
+    margin-top: 32px;
+    padding: 24px 28px;
+    border-left: 3px solid var(--brass);
+    background: var(--cream);
+  }
+  .story-quote-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    font-weight: 400;
+    color: var(--brown);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .story-quote-source {
+    font-size: 0.62rem;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+  }
+  .story-right {}
+  .story-img-wrap {
+    position: relative;
+  }
+  .story-img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    display: block;
+    filter: sepia(10%) brightness(0.95);
+  }
+  .story-img-badge {
+    position: absolute;
+    bottom: -20px;
+    left: -20px;
+    background: var(--brown-dark);
+    color: var(--cream);
+    padding: 20px 24px;
+    width: 140px;
+  }
+  .story-img-badge-year {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .story-img-badge-text {
+    font-size: 0.58rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--parchment);
+    opacity: 0.6;
+    line-height: 1.4;
+  }
+
+  /* ── MENU ── */
+  #menu {
+    padding: 120px 56px;
+    background: var(--cream);
+  }
+  .menu-inner { max-width: 1180px; margin: 0 auto; }
+  .menu-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: end;
+    margin-bottom: 64px;
+  }
+  .menu-header-right {
+    text-align: right;
+  }
+  .menu-tabs {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0;
+    margin-bottom: 48px;
+  }
+  .menu-tab {
+    padding: 10px 24px;
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-light);
+    border: 1px solid var(--parchment);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-left: -1px;
+  }
+  .menu-tab.active, .menu-tab:hover {
+    background: var(--brown);
+    color: var(--cream);
+    border-color: var(--brown);
+    z-index: 1;
+    position: relative;
+  }
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .menu-card {
+    background: var(--white);
+    padding: 32px 28px;
+    position: relative;
+    border-top: 2px solid transparent;
+    transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    cursor: default;
+  }
+  .menu-card:hover {
+    border-top-color: var(--brass);
+    background: var(--cream);
+    transform: translateY(-3px);
+  }
+  .menu-card-category {
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 10px;
+  }
+  .menu-card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    font-weight: 500;
+    color: var(--brown-dark);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+  .menu-card-desc {
+    color: var(--text-light);
+    font-size: 0.82rem;
+    line-height: 1.65;
+    font-weight: 300;
+    margin-bottom: 14px;
+  }
+  .menu-card-price {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--brown);
+  }
+  .menu-cta { text-align: center; margin-top: 52px; }
+
+  /* ── EXPERIENCE ── */
+  #experience {
+    padding: 120px 56px;
+    background: var(--brown-dark);
+    position: relative;
+    overflow: hidden;
+  }
+  .experience-bg {
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1800&q=80') center/cover no-repeat;
+    opacity: 0.08;
+    filter: sepia(100%);
+  }
+  .experience-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 2;
+  }
+  .experience-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 72px;
+    align-items: end;
+  }
+  .experience-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .experience-eyebrow-line { width: 28px; height: 1px; background: var(--brass); }
+  .experience-eyebrow-text {
+    font-size: 0.62rem;
+    font-weight: 500;
+    letter-spacing: 0.3em;
+    color: var(--brass);
+    text-transform: uppercase;
+  }
+  .experience-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 4vw, 3.8rem);
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1.1;
+  }
+  .experience-title em { font-style: italic; color: var(--brass-light); }
+  .experience-text {
+    color: rgba(217,201,168,0.65);
+    font-size: 0.9rem;
+    line-height: 1.85;
+    font-weight: 300;
+    align-self: end;
+  }
+  .experience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+  }
+  .exp-card {
+    background: rgba(255,255,255,0.04);
+    padding: 36px 28px;
+    border-top: 1px solid rgba(181,137,58,0.25);
+    transition: background 0.3s;
+  }
+  .exp-card:hover { background: rgba(255,255,255,0.08); }
+  .exp-card-icon { font-size: 1.5rem; margin-bottom: 18px; display: block; }
+  .exp-card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: var(--cream);
+    margin-bottom: 10px;
+  }
+  .exp-card-text {
+    color: rgba(217,201,168,0.55);
+    font-size: 0.8rem;
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* ── HOURS & VISIT ── */
+  #visit {
+    padding: 120px 56px;
+    background: var(--white);
+  }
+  .visit-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 90px;
+    align-items: start;
+  }
+  .visit-map {
+    overflow: hidden;
+    border: 1px solid var(--cream-dark);
+  }
+  .visit-map iframe {
+    width: 100%;
+    height: 400px;
+    border: none;
+    display: block;
+    filter: sepia(20%) brightness(0.95) contrast(1.05);
+  }
+  .visit-hours {}
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--cream-dark);
+  }
+  .hours-day {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-light);
+  }
+  .hours-time {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--brown);
+  }
+  .hours-time.closed { color: var(--parchment); font-style: italic; }
+  .visit-info { margin-top: 36px; }
+  .visit-info-item {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 20px;
+    align-items: flex-start;
+  }
+  .visit-info-icon {
+    color: var(--brass);
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    margin-top: 3px;
+  }
+  .visit-info-label {
+    font-size: 0.58rem;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: 4px;
+  }
+  .visit-info-value {
+    color: var(--text-light);
+    font-size: 0.88rem;
+    font-weight: 300;
+    line-height: 1.5;
+  }
+  .visit-info-value a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .visit-info-value a:hover { color: var(--brown); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--brown-dark);
+    padding: 60px 56px 28px;
+  }
+  .footer-inner {
+    max-width: 1180px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 60px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(181,137,58,0.15);
+  }
+  .footer-brand {}
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 400;
+    color: var(--cream);
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .footer-logo-sub {
+    font-size: 0.58rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .footer-tagline {
+    color: rgba(217,201,168,0.45);
+    font-size: 0.82rem;
+    font-weight: 300;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .social-row { display: flex; gap: 10px; }
+  .social-btn {
+    width: 36px; height: 36px;
+    border: 1px solid rgba(181,137,58,0.25);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(217,201,168,0.5);
+    text-decoration: none;
+    font-size: 0.85rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .social-btn:hover { border-color: var(--brass); color: var(--brass); }
+  .footer-nav-label {
+    font-size: 0.58rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .footer-nav { list-style: none; }
+  .footer-nav li { margin-bottom: 12px; }
+  .footer-nav a {
+    color: rgba(217,201,168,0.45);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+  .footer-nav a:hover { color: var(--cream); }
+  .footer-bottom {
+    max-width: 1180px;
+    margin: 24px auto 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    color: rgba(217,201,168,0.2);
+    font-size: 0.7rem;
+    font-weight: 300;
+  }
+  .footer-tagline-bottom {
+    color: rgba(217,201,168,0.2);
+    font-size: 0.7rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounceDown {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left {
+    opacity: 0;
+    transform: translateX(-24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-left.visible { opacity: 1; transform: translateX(0); }
+  .reveal-right {
+    opacity: 0;
+    transform: translateX(24px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    nav, nav.scrolled { padding: 16px 24px; }
+    .nav-links { gap: 20px; }
+    #hero { grid-template-columns: 1fr; height: auto; }
+    .hero-left { padding: 120px 24px 60px; min-height: 70vh; }
+    .hero-right { height: 50vw; min-height: 300px; }
+    .story-inner, .visit-inner { grid-template-columns: 1fr; gap: 48px; }
+    .menu-header { grid-template-columns: 1fr; gap: 24px; }
+    .menu-tabs { justify-content: flex-start; }
+    .menu-header-right { text-align: left; }
+    .menu-grid { grid-template-columns: 1fr 1fr; }
+    .experience-grid { grid-template-columns: 1fr 1fr; }
+    .experience-header { grid-template-columns: 1fr; gap: 24px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 40px; }
+    #story, #menu, #experience, #visit, footer, #heritage { padding-left: 24px; padding-right: 24px; }
+    .heritage-inner { gap: 24px; justify-content: flex-start; }
+  }
+  @media (max-width: 560px) {
+    .nav-links { display: none; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .experience-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .story-img-badge { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-main">The Ox Cafe & Bakery</span>
+    <span class="nav-logo-sub">West Bottoms · Kansas City</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="https://order.toasttab.com/online/golden-ox-restaurant-1600-genessee-street-ste-110" target="_blank" class="btn-nav">Order Online</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-bg-text">OX</div>
+    <div class="hero-content">
+      <div class="hero-since">
+        <div class="hero-since-line"></div>
+        <span class="hero-since-text">Est. West Bottoms, Kansas City</span>
+      </div>
+      <h1 class="hero-title">The Ox<br>Cafe &<br><em>Bakery</em></h1>
+      <p class="hero-subtitle">Coffee · Breakfast · Lunch · Tapas</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary">View Menu</a>
+        <a href="https://order.toasttab.com/online/golden-ox-restaurant-1600-genessee-street-ste-110" target="_blank" class="btn-outline">Order Online</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?w=1200&q=80" alt="The Ox Cafe interior">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- HERITAGE STRIP -->
+<section id="heritage">
+  <div class="heritage-inner">
+    <div class="heritage-item">☕ Broadway Roasting Co. Coffee</div>
+    <div class="heritage-dot"></div>
+    <div class="heritage-item">🍵 Hugo Tea</div>
+    <div class="heritage-dot"></div>
+    <div class="heritage-item">🥤 Fresh Live Juices</div>
+    <div class="heritage-dot"></div>
+    <div class="heritage-item">🥐 Scratch Bakery</div>
+    <div class="heritage-dot"></div>
+    <div class="heritage-item">🏛️ Historic Livestock Exchange Building</div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section id="story">
+  <div class="story-inner">
+    <div class="story-left reveal-left">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Our Story</span>
+      </div>
+      <h2 class="section-title">Where History<br>Meets the <em>Morning</em></h2>
+      <p class="story-text">Nestled inside the iconic Kansas City Livestock Exchange Building — a landmark that has anchored the West Bottoms since 1910 — The Ox Cafe & Bakery carries on a tradition of feeding Kansas City with care and character.</p>
+      <p class="story-text">We serve Broadway Roasting Company coffee, Hugo Tea, fresh live juices, and a menu of thoughtfully crafted breakfast and lunch dishes. Every baked good is made in-house. Every plate is prepared with intention.</p>
+      <div class="story-quote">
+        <p class="story-quote-text">"An extension of the legendary Golden Ox — honoring the rich history of the Livestock Exchange while offering something truly modern."</p>
+        <span class="story-quote-source">— West Bottoms, Kansas City</span>
+      </div>
+    </div>
+    <div class="story-right reveal-right">
+      <div class="story-img-wrap">
+        <img class="story-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?w=800&q=80" alt="Ox Cafe interior">
+        <div class="story-img-badge">
+          <div class="story-img-badge-year">1910</div>
+          <div class="story-img-badge-text">Historic Livestock Exchange Building</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-inner">
+    <div class="menu-header">
+      <div class="reveal-left">
+        <div class="eyebrow">
+          <div class="eyebrow-line"></div>
+          <span class="eyebrow-text">From Our Kitchen</span>
+        </div>
+        <h2 class="section-title">Menu<br><em>Highlights</em></h2>
+      </div>
+      <div class="menu-header-right reveal-right">
+        <div class="menu-tabs">
+          <button class="menu-tab active">All Day</button>
+          <button class="menu-tab">Drinks</button>
+          <button class="menu-tab">Bakery</button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Breakfast</div>
+        <div class="menu-card-name">Biscuits & Gravy</div>
+        <p class="menu-card-desc">Buttermilk biscuit, country sausage gravy — a KC morning classic done right.</p>
+        <div class="menu-card-price">$11</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Breakfast</div>
+        <div class="menu-card-name">Ham & Egg Sandwich</div>
+        <p class="menu-card-desc">Duroc ham, folded egg, white cheddar, Dijonnaise & herbed butter on English muffin.</p>
+        <div class="menu-card-price">$10</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Brunch</div>
+        <div class="menu-card-name">Huevos Rancheros</div>
+        <p class="menu-card-desc">Scrambled eggs, house sausage, french fries, avocado, cheddar, salsa fresca & lime.</p>
+        <div class="menu-card-price">$12</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Lunch</div>
+        <div class="menu-card-name">Turkey Club</div>
+        <p class="menu-card-desc">House smoked turkey, crispy prosciutto, Havarti, avocado, sprouts, lemon tarragon mayo on sourdough.</p>
+        <div class="menu-card-price">$16</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Starter</div>
+        <div class="menu-card-name">Caesar Salad</div>
+        <p class="menu-card-desc">Romaine, shallot, crouton, grana padano & white anchovy — simple, perfect.</p>
+        <div class="menu-card-price">$6+</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Bakery</div>
+        <div class="menu-card-name">House Granola Bowl</div>
+        <p class="menu-card-desc">Fresh granola with seasonal berries. Light, wholesome, and made in-house daily.</p>
+        <div class="menu-card-price">$6</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Brunch Favourite</div>
+        <div class="menu-card-name">Smoked Salmon</div>
+        <p class="menu-card-desc">Cold smoked salmon, lemon & caper whipped cream cheese, shallot rings & dill.</p>
+        <div class="menu-card-price">Market</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Coffee</div>
+        <div class="menu-card-name">Broadway Espresso Bar</div>
+        <p class="menu-card-desc">Drip, latte, cappuccino, Gibraltar, Americano — Broadway Roasting Co. beans, always fresh.</p>
+        <div class="menu-card-price">From $2.35</div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="menu-card-category">Drinks</div>
+        <div class="menu-card-name">Live Juice & Hugo Tea</div>
+        <p class="menu-card-desc">Fresh-pressed juices and a curated selection of Hugo Tea. The perfect pairing.</p>
+        <div class="menu-card-price">From $3</div>
+      </div>
+    </div>
+    <div class="menu-cta reveal">
+      <a href="https://order.toasttab.com/online/golden-ox-restaurant-1600-genessee-street-ste-110" target="_blank" class="btn-primary">Order Online</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="experience-bg"></div>
+  <div class="experience-inner">
+    <div class="experience-header">
+      <div class="reveal-left">
+        <div class="experience-eyebrow">
+          <div class="experience-eyebrow-line"></div>
+          <span class="experience-eyebrow-text">The Space</span>
+        </div>
+        <h2 class="experience-title">More Than<br>a Cafe. <em>A Place</em><br>to Belong.</h2>
+      </div>
+      <p class="experience-text reveal-right">The Livestock Exchange Building is one of Kansas City's most storied landmarks. Inside its historic walls, The Ox brings warmth, community, and exceptional food to the West Bottoms every morning.</p>
+    </div>
+    <div class="experience-grid">
+      <div class="exp-card reveal">
+        <span class="exp-card-icon">☕</span>
+        <div class="exp-card-title">Specialty Coffee</div>
+        <p class="exp-card-text">Broadway Roasting Company beans, pulled with precision every morning.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-card-icon">🥐</span>
+        <div class="exp-card-title">Scratch Bakery</div>
+        <p class="exp-card-text">Everything baked in-house daily — pastries, bread, and more.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-card-icon">🏛️</span>
+        <div class="exp-card-title">Historic Landmark</div>
+        <p class="exp-card-text">Inside the iconic 1910 Livestock Exchange Building in the West Bottoms.</p>
+      </div>
+      <div class="exp-card reveal">
+        <span class="exp-card-icon">🌿</span>
+        <div class="exp-card-title">Fresh & Local</div>
+        <p class="exp-card-text">Live juices, farm-to-market ingredients, and seasonal menus.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISIT -->
+<section id="visit">
+  <div class="visit-inner">
+    <div class="reveal-left">
+      <div class="eyebrow">
+        <div class="eyebrow-line"></div>
+        <span class="eyebrow-text">Find Us</span>
+      </div>
+      <h2 class="section-title">Come<br><em>Visit Us</em></h2>
+      <div style="margin-top: 36px;">
+        <div class="hours-row">
+          <span class="hours-day">Monday – Friday</span>
+          <span class="hours-time">9:00 AM – 2:30 PM</span>
+        </div>
+        <div class="hours-row">
+          <span class="hours-day">Saturday – Sunday</span>
+          <span class="hours-time closed">Closed</span>
+        </div>
+      </div>
+      <div class="visit-info">
+        <div class="visit-info-item">
+          <span class="visit-info-icon">📍</span>
+          <div>
+            <div class="visit-info-label">Address</div>
+            <div class="visit-info-value">1600 Genessee St, Suite 110<br>Kansas City, MO 64102<br><em style="font-size:0.78rem;color:var(--brass);">Inside the Historic Livestock Exchange Building</em></div>
+          </div>
+        </div>
+        <div class="visit-info-item">
+          <span class="visit-info-icon">📞</span>
+          <div>
+            <div class="visit-info-label">Phone</div>
+            <div class="visit-info-value"><a href="tel:+18168428846">(816) 842-8846</a></div>
+          </div>
+        </div>
+        <div class="visit-info-item">
+          <span class="visit-info-icon">✉️</span>
+          <div>
+            <div class="visit-info-label">Email</div>
+            <div class="visit-info-value"><a href="mailto:theoxcafekc@gmail.com">theoxcafekc@gmail.com</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="visit-map">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3097.5!2d-94.6052!3d39.1142!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x87c0f1056de9f7b5%3A0x32300c0e3989d472!2s1600%20Genessee%20St%20Suite%20110%2C%20Kansas%20City%2C%20MO%2064102!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+      </div>
+      <div style="margin-top:20px; padding:20px 24px; background:var(--cream); border-left:3px solid var(--brass);">
+        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--brown); font-size:0.95rem; line-height:1.6;">
+          "The Ox is located inside the historic Livestock Exchange Building — ample parking available behind the building."
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">The Ox Cafe & Bakery</div>
+      <div class="footer-logo-sub">West Bottoms · Kansas City, Missouri</div>
+      <p class="footer-tagline">"Where history meets the morning — a gathering place for Kansas City's West Bottoms community."</p>
+      <div class="social-row">
+        <a href="https://www.facebook.com/TheGoldenOxKC/" target="_blank" class="social-btn" aria-label="Facebook">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+        <a href="#" class="social-btn" aria-label="Instagram">
+          <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-nav-label">Navigate</div>
+      <ul class="footer-nav">
+        <li><a href="#story">Our Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">The Space</a></li>
+        <li><a href="#visit">Visit Us</a></li>
+        <li><a href="https://order.toasttab.com/online/golden-ox-restaurant-1600-genessee-street-ste-110" target="_blank">Order Online</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-nav-label">Visit</div>
+      <p style="color:rgba(217,201,168,0.45);font-size:0.82rem;font-weight:300;line-height:1.8;margin-bottom:16px;">
+        1600 Genessee St, Suite 110<br>
+        Kansas City, MO 64102<br>
+        Mon–Fri: 9:00 AM – 2:30 PM<br>
+        (816) 842-8846
+      </p>
+      <a href="https://order.toasttab.com/online/golden-ox-restaurant-1600-genessee-street-ste-110" target="_blank" class="btn-primary" style="font-size:0.62rem;">Order Online</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copy">© 2026 The Ox Cafe & Bakery · Kansas City, MO</span>
+    <span class="footer-tagline-bottom">Inside the Historic Livestock Exchange Building</span>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // Menu tabs (decorative)
+  document.querySelectorAll('.menu-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.menu-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
